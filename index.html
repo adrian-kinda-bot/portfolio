@@ -4,11 +4,13 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adrian Nicolai Lumbad - Portfolio</title>
+  <title>Adrian Nicolai Lumbad | Full-Stack Software Engineer | Rails, React, WebRTC</title>
+  <link rel="canonical" href="https://adrian-kinda-bot.github.io/portfolio/">
+  <meta name="google-site-verification" content="Jq6T5D_ZDOAieDXrXvrjGCfA1hcH1aBn47Xjfq5f-fA" />
   <meta name="description" content="Full-stack software engineer working with Ruby on Rails, Node.js and React with TypeScript. Real-time WebRTC video, integrations, and AI document question answering. Open to remote roles with international teams.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://adrian-kinda-bot.github.io/portfolio/">
-  <meta property="og:title" content="Adrian Nicolai Lumbad - Full-Stack Software Engineer">
+  <meta property="og:title" content="Adrian Nicolai Lumbad | Full-Stack Software Engineer | Rails, React, WebRTC">
   <meta property="og:description" content="Full-stack software engineer working with Ruby on Rails, Node.js and React with TypeScript. Real-time WebRTC video, integrations, and AI document question answering. Open to remote roles with international teams.">
   <meta property="og:image" content="https://adrian-kinda-bot.github.io/portfolio/picture.jpeg">
   <meta name="twitter:card" content="summary">
@@ -16,6 +18,54 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Adrian Nicolai Lumbad",
+  "jobTitle": "Full-Stack Software Engineer",
+  "description": "Full-stack software engineer with more than five years of experience building and running production web applications with Ruby on Rails, Node.js, React and TypeScript. Core developer of a live WebRTC video classroom. Open to remote roles with international teams.",
+  "url": "https://adrian-kinda-bot.github.io/portfolio/",
+  "image": "https://adrian-kinda-bot.github.io/portfolio/picture.jpeg",
+  "email": "mailto:adnlumbad21@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Manila",
+    "addressCountry": "PH"
+  },
+  "worksFor": {
+    "@type": "Organization",
+    "name": "BOS Framework"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Saint Louis College",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "San Fernando, La Union",
+      "addressCountry": "PH"
+    }
+  },
+  "knowsAbout": [
+    "Ruby on Rails",
+    "Node.js",
+    "React",
+    "TypeScript",
+    "WebRTC",
+    "Real-time video",
+    "MongoDB",
+    "PostgreSQL",
+    "AWS",
+    "Retrieval-augmented generation (RAG)",
+    "API integration",
+    "Authentication with AWS Cognito and SAML"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/adriannicolai",
+    "https://github.com/adrian-kinda-bot"
+  ]
+}
+  </script>
   <link rel="stylesheet" href="tailwind.css">
   <link rel="stylesheet" href="index.css">
 </head>
@@ -41,7 +91,7 @@
       <div class="flex flex-col lg:flex-row items-center justify-around gap-12 lg:gap-16">
         <!-- Image -->
         <div class="w-full lg:w-auto flex-shrink-0">
-          <img src="picture.jpeg" alt="Adrian Nicolai Lumbad" class="w-full max-w-md rounded-lg shadow-2xl mx-auto lg:mx-0" />
+          <img src="picture.jpeg" alt="Adrian Nicolai Lumbad, full-stack software engineer" class="w-full max-w-md rounded-lg shadow-2xl mx-auto lg:mx-0" />
         </div>
 
         <!-- Content -->
@@ -99,7 +149,7 @@
         <div class="bg-gray rounded-2xl p-8 lg:p-12 shadow-2xl">
           <!-- Header -->
           <div class="text-center mb-12 pb-8 border-b border-gray-600">
-            <h1 class="text-4xl lg:text-5xl font-bold text-white mb-2">Adrian Nicolai Lumbad</h1>
+            <p class="resume-name text-4xl lg:text-5xl font-bold text-white mb-2">Adrian Nicolai Lumbad</p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 text-gray-300 mt-4">
               <div class="flex items-center gap-2">
                 <i class="fa-solid fa-envelope text-primary"></i>
@@ -503,7 +553,22 @@
       </div>
 
       <div id="projectsList" class="max-w-5xl mx-auto space-y-24">
-        <!-- Projects are rendered here by script.js -->
+        <!-- Plain version for readers without JavaScript (search engines, AI crawlers).
+             script.js replaces it with the interactive viewer: keep the two in step. -->
+        <article>
+          <h3 class="text-3xl lg:text-4xl font-bold text-white mb-2">Vectorbase</h3>
+          <p class="text-gray-300 text-lg mb-6">Ask your documents. Get answers that cite the source. (Pre-launch)</p>
+          <img src="images/vectorbase/01-landing.webp" alt="Vectorbase landing page: ask your documents, get cited answers" class="w-full rounded-2xl mb-6" />
+          <p class="text-gray-300 text-base lg:text-lg leading-relaxed">A document question-answering product that I am building on my own. People upload documents, ask questions about them, and get answers that cite the source passage. One Rails application serves the web app and the Hotwire Native shells for iOS and Android.</p>
+          <ul class="space-y-3 text-gray-300 mt-6">
+            <li>Every answer cites the exact passage it came from, and each citation is verified before it is shown.</li>
+            <li>Retrieval combines vector search (pgvector) and keyword search, then reranks the results.</li>
+            <li>Documents are chunked and embedded in the background, with live progress and retry on the page.</li>
+            <li>Passwordless sign-in, workspaces with roles, and a throwaway demo workspace for visitors.</li>
+            <li>Usage-based credit billing and a versioned public API with scoped API keys.</li>
+          </ul>
+          <p class="text-gray-300 mt-6">Built with Ruby on Rails 8.1, PostgreSQL, pgvector, Hotwire Native, Anthropic Claude, Voyage AI, Rails Event Store, Solid Queue and Kamal.</p>
+        </article>
       </div>
     </div>
   </section>
