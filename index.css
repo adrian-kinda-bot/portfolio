@@ -139,3 +139,133 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #ff0066;
 }
+
+/* Resume PDF: printing the page outputs only the resume card, on white.
+   Regenerate the PDF with ./build-resume-pdf.sh after editing the resume. */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm 12mm;
+  }
+
+  html {
+    font-size: 9.6px;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  body > *:not(#resume),
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  /* The phone number is printed in the PDF only, so it is not in the page's HTML. */
+  .phone-number::after {
+    content: "+63-969-2986-078";
+  }
+
+  #resume,
+  #resume > div,
+  #resume > div > div {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  #resume {
+    background: #fff !important;
+  }
+
+  #resume * {
+    color: #1a1a1a !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: #d0d0d0 !important;
+  }
+
+  #resume .text-primary {
+    color: #c2003b !important;
+  }
+
+  #resume .pill {
+    padding: 0.15rem 0.7rem;
+    font-size: 1rem;
+  }
+
+  #resume .tech-stack .space-y-6 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 2rem;
+  }
+
+  #resume .tech-stack .space-y-6 > * {
+    margin-top: 0 !important;
+  }
+
+  #resume .tech-stack h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  #resume .tech-stack .gap-3 {
+    gap: 0.4rem;
+  }
+
+  #resume .skills-list {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0.4rem;
+  }
+
+  #resume .job-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #resume p,
+  #resume li {
+    font-size: 1.1rem;
+    line-height: 1.45;
+  }
+
+  #resume .mb-12 {
+    margin-bottom: 1.8rem !important;
+  }
+
+  #resume .mb-10 {
+    margin-bottom: 1.6rem !important;
+  }
+
+  #resume .pb-8 {
+    padding-bottom: 1.4rem !important;
+  }
+
+  #resume .mb-8 {
+    margin-bottom: 1.2rem !important;
+  }
+
+  #resume .space-y-3 > * + * {
+    margin-top: 0.45rem !important;
+  }
+
+  #resume li,
+  #resume .job-head {
+    break-inside: avoid;
+  }
+
+  #resume h3,
+  #resume h4,
+  #resume h5,
+  #resume .job-head {
+    break-after: avoid;
+  }
+}

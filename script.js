@@ -1,14 +1,33 @@
 // Project data - Easy to modify! Just add/remove projects here
 const projects = [
   {
-    title: "Docu Sense",
+    title: "Vectorbase",
     description:
-      "A document intelligence application that allows users to upload documents and interact with them through an AI-powered chatbot. The app processes and embeds documents, enabling users to ask questions and get contextual answers based on the uploaded content.",
-    image: "images/docu_sense.png",
-    images: ["images/docu_sense.png", "images/docu_sends_sidekiq.png"],
-    technologies: ["Ruby on Rails", "Sidekiq", "Redis", "PostgreSQL", "OpenAI"],
+      "A document question-answering product, currently in pre-launch. People upload documents, ask questions about them, and get answers that cite the source passage. Retrieval combines vector and keyword search with reranking and citation verification, and the same Rails application serves the web app and the Hotwire Native shells for iOS and Android.",
+    image: "images/vectorbase.svg",
+    images: ["images/vectorbase.svg"],
+    technologies: [
+      "Ruby on Rails 8.1",
+      "PostgreSQL",
+      "pgvector",
+      "Hotwire Native",
+      "Anthropic Claude",
+      "Voyage AI",
+      "Rails Event Store",
+      "Solid Queue",
+      "Kamal",
+    ],
+    highlights: [
+      "Answers cite the exact passage they came from, and each citation is verified before it is shown.",
+      "Retrieval combines vector search (pgvector) and keyword search, then reranks the results; complex questions are split into several searches.",
+      "Documents are uploaded, chunked and embedded in the background, with live progress and retry on the page.",
+      "Chats are limited to the documents a person chooses, and answers appear live without a page reload.",
+      "Passwordless sign-in by one-time email link, with workspaces, roles and a throwaway demo workspace for visitors.",
+      "Usage-based credit billing, a versioned public API with API keys, and an operator console.",
+      "One Rails application serves the web app and the Hotwire Native shells for iOS and Android.",
+    ],
     liveUrl: "#",
-    githubUrl: "https://github.com/adrian-kinda-bot/docu_sense",
+    githubUrl: "#",
   },
 ];
 
@@ -282,6 +301,29 @@ function openModal(projectIndex) {
           project.description
         }</p>
       </div>
+
+      ${
+        project.highlights && project.highlights.length
+          ? `
+      <!-- Highlights -->
+      <div>
+        <h3 class="text-xl font-semibold text-white mb-4">Highlights</h3>
+        <ul class="space-y-3 text-gray-300">
+          ${project.highlights
+            .map(
+              (item) => `
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-check text-primary mt-1"></i>
+              <span>${item}</span>
+            </li>
+          `
+            )
+            .join("")}
+        </ul>
+      </div>
+      `
+          : ""
+      }
 
       <!-- Technologies -->
       <div>
