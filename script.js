@@ -4,8 +4,25 @@ const projects = [
     title: "Vectorbase",
     description:
       "A document question-answering product, currently in pre-launch. People upload documents, ask questions about them, and get answers that cite the source passage. Retrieval combines vector and keyword search with reranking and citation verification, and the same Rails application serves the web app and the Hotwire Native shells for iOS and Android.",
-    image: "images/vectorbase.svg",
-    images: ["images/vectorbase.svg"],
+    image: "images/vectorbase/01-landing.webp",
+    video: "images/vectorbase/demo.mp4",
+    images: [
+      "images/vectorbase/01-landing.webp",
+      "images/vectorbase/02-chat.webp",
+      "images/vectorbase/03-documents.webp",
+      "images/vectorbase/04-platform.webp",
+      "images/vectorbase/05-how-it-works.webp",
+      "images/vectorbase/06-pricing.webp",
+      "images/vectorbase/07-usage.webp",
+      "images/vectorbase/08-api-keys.webp",
+      "images/vectorbase/09-sign-in.webp",
+      "images/vectorbase/10-register.webp",
+      "images/vectorbase/11-mobile-landing.webp",
+      "images/vectorbase/12-mobile-chat.webp",
+      "images/vectorbase/13-mobile-documents.webp",
+      "images/vectorbase/14-mobile-pricing.webp",
+      "images/vectorbase/15-mobile-register.webp",
+    ],
     technologies: [
       "Ruby on Rails 8.1",
       "PostgreSQL",
@@ -55,7 +72,7 @@ function initCarousel() {
         <img src="${project.image}" alt="${
         project.title
       }" class="w-full h-full object-contain transition-transform duration-500" />
-        <div class="project-overlay absolute inset-0 bg-black/70 flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end justify-center pb-6 opacity-0 transition-opacity duration-300">
           <div class="flex flex-col md:flex-row gap-4 items-center justify-center w-full px-4">
             ${
               project.liveUrl !== "#"
@@ -248,6 +265,26 @@ function openModal(projectIndex) {
   // Populate modal content
   modalContent.innerHTML = `
     <div class="space-y-6">
+      ${
+        project.video
+          ? `
+      <!-- Demo video -->
+      <div>
+        <h3 class="text-xl font-semibold text-white mb-4 pr-12">Demo</h3>
+        <video
+          src="${project.video}"
+          poster="${project.image}"
+          controls
+          muted
+          playsinline
+          preload="metadata"
+          class="w-full rounded-xl border border-gray-700 bg-black"
+        ></video>
+      </div>
+      <h3 class="text-xl font-semibold text-white">Screenshots</h3>
+      `
+          : ""
+      }
       <!-- Project Images Carousel -->
       <div class="relative">
         <div class="modal-carousel-container overflow-hidden rounded-xl bg-gray-900 border border-gray-700" id="modalCarouselContainer">
@@ -453,6 +490,7 @@ function initModalCarousel() {
 }
 
 function closeModal() {
+  modalContent.querySelectorAll("video").forEach((video) => video.pause());
   projectModal.classList.add("hidden");
   projectModal.classList.remove("flex");
   document.body.style.overflow = ""; // Restore scrolling
