@@ -171,7 +171,7 @@ html {
   }
 
   html {
-    font-size: 9.4px;
+    font-size: 10.2px;
   }
 
   body {
@@ -189,7 +189,7 @@ html {
 
   /* The phone number is printed in the PDF only, so it is not in the page's HTML. */
   .phone-number::after {
-    content: "+63-969-2986-078";
+    content: "+63 969 298 6078";
   }
 
   #resume,
@@ -212,6 +212,21 @@ html {
 
   #resume .text-primary {
     color: #c2003b !important;
+  }
+
+  /* Plain bullets and no icon glyphs, so the PDF's text extracts cleanly. */
+  #resume i {
+    display: none !important;
+  }
+
+  #resume li {
+    display: list-item !important;
+    list-style: disc;
+    margin-left: 1.5rem;
+  }
+
+  #resume .skills-rows > * + * {
+    margin-top: 0.25rem !important;
   }
 
   #resume .pill {
