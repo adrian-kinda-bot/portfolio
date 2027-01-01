@@ -5,28 +5,19 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Adrian Nicolai Lumbad - Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Full-stack software engineer working with Ruby on Rails, Node.js and React with TypeScript. Real-time WebRTC video, integrations, and AI document question answering. Open to remote roles with international teams.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adrian-kinda-bot.github.io/portfolio/">
+  <meta property="og:title" content="Adrian Nicolai Lumbad - Full-Stack Software Engineer">
+  <meta property="og:description" content="Full-stack software engineer working with Ruby on Rails, Node.js and React with TypeScript. Real-time WebRTC video, integrations, and AI document question answering. Open to remote roles with international teams.">
+  <meta property="og:image" content="https://adrian-kinda-bot.github.io/portfolio/picture.jpeg">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tailwind.css">
   <link rel="stylesheet" href="index.css">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: '#f9004d',
-            dark: '#101010',
-            gray: '#191919',
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-        },
-      },
-    }
-  </script>
 </head>
 <body class="bg-black text-white scroll-smooth">
   <!-- Hero & About Section -->
@@ -41,6 +32,7 @@
         <li><a href="#resume" class="text-white hover:text-primary transition-colors duration-300 font-medium">Resume</a></li>
         <li><a href="#technologies" class="text-white hover:text-primary transition-colors duration-300 font-medium">Technologies</a></li>
         <li><a href="#projects" class="text-white hover:text-primary transition-colors duration-300 font-medium">Projects</a></li>
+        <li><a href="#contact" class="text-white hover:text-primary transition-colors duration-300 font-medium">Contact</a></li>
       </ul>
       <div></div>
     </nav>
@@ -61,10 +53,20 @@
           <h3 class="text-xl lg:text-2xl xl:text-3xl text-gray-300 mb-6">
             Software <span class="text-primary">Engineer</span>
           </h3>
-          <p class="text-base lg:text-lg text-gray-300 leading-relaxed mb-8">
-            I'm an experienced Ruby on Rails developer with a strong foundation in single-page applications. My work style combines remote collaboration with product managers and software architects to deliver efficient solutions. I adhere to the Rails doctrine championed by David Heinemeier Hansson (DHH) and continuously seek knowledge through reading—especially from thought leaders like Robert C. Martin. I also work with Python for data processing and automation tasks, and I'm experienced with the MERN stack (MongoDB, Express, React, Node.js) for building modern applications. I write clean, maintainable code and enjoy solving complex problems with efficient solutions.
+          <p class="text-sm lg:text-base text-gray-300 mb-6">
+            <i class="fa-solid fa-earth-americas text-primary mr-2"></i>Open to remote full-stack roles with international teams &middot; Based in Manila (UTC+8)
           </p>
-          <div class="flex flex-col sm:flex-row gap-4">
+          <p class="text-base lg:text-lg text-gray-300 leading-relaxed mb-8">
+            I'm a full-stack software engineer who builds and runs production web applications with Ruby on Rails, Node.js, and React with TypeScript. Most recently I have been a core developer of a real-time WebRTC video classroom used for live language lessons, on a MongoDB, Express, React and Node.js stack. I also use Python for data processing and automation. I work remotely with teams in the United States, the United Kingdom and Europe, write clean, maintainable code, and enjoy solving complex problems with simple, efficient solutions.
+          </p>
+          <div class="flex flex-col sm:flex-row flex-wrap gap-4">
+            <a
+              href="Adrian-Nicolai-Lumbad-Resume.pdf"
+              download
+              class="bg-transparent text-white border-2 border-primary px-8 py-4 rounded-full font-semibold hover:bg-primary transition-all duration-300 text-center sm:order-last"
+            >
+              <i class="fa-solid fa-download mr-2"></i>Download Resume
+            </a>
             <a
               href="#projects"
               class="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-primary/90 transition-all duration-300 shadow-lg shadow-primary/50 text-center"
@@ -72,8 +74,7 @@
               View My Work
             </a>
             <a
-              href="mailto:adnlumbad21@gmail.com"
-              target="_blank"
+              href="#contact"
               class="bg-transparent text-white border-2 border-primary px-8 py-4 rounded-full font-semibold hover:bg-primary transition-all duration-300 text-center"
             >
               Get In Touch
@@ -90,7 +91,7 @@
     <!-- Resume Section -->
     <section class="py-24 lg:py-32 bg-dark" id="resume">
       <div class="max-w-4xl mx-auto px-8 lg:px-16">
-        <div class="text-center mb-16">
+        <div class="no-print text-center mb-16">
           <h2 class="text-5xl lg:text-7xl font-bold text-white mb-4">Resume</h2>
           <p class="text-gray-300 text-lg max-w-2xl mx-auto">Professional Experience</p>
         </div>
@@ -104,20 +105,28 @@
                 <i class="fa-solid fa-envelope text-primary"></i>
                 <a href="mailto:adnlumbad21@gmail.com" class="hover:text-primary transition-colors">adnlumbad21@gmail.com</a>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="print-only">
                 <i class="fa-solid fa-phone text-primary"></i>
-                <span>+63-969-2986-078</span>
+                <span class="phone-number"></span>
               </div>
               <div class="flex items-center gap-2">
                 <i class="fa-solid fa-location-dot text-primary"></i>
                 <span>Manila, Philippines</span>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="no-print flex items-center gap-2">
                 <i class="fa-solid fa-globe text-primary"></i>
                 <a href="https://adrian-kinda-bot.github.io/portfolio/" target="_blank" class="hover:text-primary transition-colors">Portfolio</a>
               </div>
             </div>
-            <div class="flex items-center justify-center gap-4 mt-4">
+            <p class="print-only mt-2">linkedin.com/in/adriannicolai &nbsp;|&nbsp; github.com/adrian-kinda-bot &nbsp;|&nbsp; adrian-kinda-bot.github.io/portfolio</p>
+            <a
+              href="Adrian-Nicolai-Lumbad-Resume.pdf"
+              download
+              class="no-print inline-block mt-6 bg-primary text-white px-6 py-3 rounded-full font-semibold hover:bg-primary/90 transition-all duration-300 shadow-lg shadow-primary/50"
+            >
+              <i class="fa-solid fa-download mr-2"></i>Download PDF
+            </a>
+            <div class="no-print flex items-center justify-center gap-4 mt-4">
               <a href="https://www.linkedin.com/in/adriannicolai" target="_blank" class="text-gray-300 hover:text-primary transition-colors">
                 <i class="fa-brands fa-linkedin text-2xl"></i>
               </a>
@@ -134,256 +143,220 @@
           <div class="mb-12">
             <h3 class="text-2xl font-bold text-white mb-4">Professional Summary</h3>
             <p class="text-gray-300 text-lg leading-relaxed">
-              I am an experienced Ruby on Rails developer with a strong foundation in single-page applications. My work style combines remote collaboration with product managers and software architects to deliver efficient solutions. I adhere to the Rails doctrine championed by David Heinemeier Hansson (DHH) and continuously seek knowledge through reading—especially from thought leaders like Robert C. Martin.
+              Full-stack software engineer with more than five years of experience building and running production web applications with Ruby on Rails, Node.js, React and TypeScript. Core developer of a live video classroom (WebRTC) that carried about 4,800 lessons in its busiest month. I own features from design through deployment and production support, and work remotely with product managers and software architects in the United States, the United Kingdom and Europe.
             </p>
           </div>
 
-          <!-- Tech Stack -->
+          <!-- Skills -->
           <div class="mb-12">
-            <h3 class="text-2xl font-bold text-white mb-6">Tech Stack</h3>
-            <div class="space-y-6">
-              <div>
-                <h4 class="text-xl font-semibold text-primary mb-3">Technologies</h4>
-                <div class="flex flex-wrap gap-3">
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Ruby on Rails</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">React</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">TypeScript</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Node.js</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Python</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">C#</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Socket.io</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Activeadmin</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">JSON:API specification</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Capybara</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">RSpec</span>
-                </div>
-              </div>
-              <div>
-                <h4 class="text-xl font-semibold text-primary mb-3">Databases</h4>
-                <div class="flex flex-wrap gap-3">
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">PostgreSQL</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">MySQL</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">MongoDB</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Redis</span>
-                </div>
-              </div>
-              <div>
-                <h4 class="text-xl font-semibold text-primary mb-3">Background Jobs</h4>
-                <div class="flex flex-wrap gap-3">
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Sidekiq</span>
-                </div>
-              </div>
-              <div>
-                <h4 class="text-xl font-semibold text-primary mb-3">AI/ML</h4>
-                <div class="flex flex-wrap gap-3">
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">OpenAI</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">LangChain</span>
-                </div>
-              </div>
-              <div>
-                <h4 class="text-xl font-semibold text-primary mb-3">Cloud & Infrastructure</h4>
-                <div class="flex flex-wrap gap-3">
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">AWS</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Docker</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Terraform</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Heroku</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">GitHub Actions</span>
-                </div>
-              </div>
-              <div>
-                <h4 class="text-xl font-semibold text-primary mb-3">Development Tools</h4>
-                <div class="flex flex-wrap gap-3">
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Cursor</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Bugbot</span>
-                </div>
-              </div>
-              <div>
-                <h4 class="text-xl font-semibold text-primary mb-3">Documentation and Communication</h4>
-                <div class="flex flex-wrap gap-3">
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Slack</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Teams</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Notion</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">Jira</span>
-                  <span class="bg-primary/20 text-white px-4 py-2 rounded-full text-sm font-medium border border-primary/30">GitHub Project Management</span>
-                </div>
-              </div>
+            <h3 class="text-2xl font-bold text-white mb-4">Skills</h3>
+            <div class="skills-rows space-y-2 text-gray-300">
+              <p><span class="text-white font-semibold">Languages:</span> TypeScript, JavaScript, Ruby, Python, C#</p>
+              <p><span class="text-white font-semibold">Frontend:</span> React, Material UI, Hotwire</p>
+              <p><span class="text-white font-semibold">Backend:</span> Node.js, Express, Ruby on Rails</p>
+              <p><span class="text-white font-semibold">Real-time:</span> WebRTC, Daily.co, Socket.IO</p>
+              <p><span class="text-white font-semibold">Databases:</span> MongoDB, PostgreSQL, pgvector, MySQL, Redis</p>
+              <p><span class="text-white font-semibold">Cloud:</span> AWS (Cognito, Lambda, SQS, Fargate, EC2), Terraform, Docker, GitHub Actions, Sentry</p>
+              <p><span class="text-white font-semibold">AI:</span> OpenAI API, Anthropic Claude API, retrieval-augmented generation (RAG)</p>
+              <p><span class="text-white font-semibold">Testing:</span> Jest, RSpec</p>
             </div>
           </div>
 
           <!-- Professional Experience -->
-          <div>
+          <div class="mb-12">
             <h3 class="text-2xl font-bold text-white mb-8">Professional Experience</h3>
 
             <!-- BOS Framework -->
-            <div class="mb-10 pb-8 border-b border-gray-600 last:border-b-0">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+            <div class="mb-10 pb-8 border-b border-gray-600 last:border-b-0 last:mb-0 last:pb-0">
+              <div class="job-head flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
                 <div>
-                  <h4 class="text-xl lg:text-2xl font-bold text-white">Ruby on Rails Developer</h4>
+                  <h4 class="text-xl lg:text-2xl font-bold text-white">Full-Stack Software Engineer</h4>
                   <p class="text-primary text-lg font-semibold">BOS Framework</p>
                 </div>
                 <span class="text-gray-400 text-sm sm:text-base mt-2 sm:mt-0">January 2023 - Present</span>
               </div>
               <p class="text-gray-300 mb-6 leading-relaxed">
-                BOS Framework contracts with small to medium enterprises to work on their software. I worked with a relocation management company for their platform as an individual contributor along with the product manager and software architect to provide development and support.
+                BOS Framework provides engineering teams to small and medium-sized enterprises. I work for one client, a relocation management and language-training company, directly with its product manager and software architect, as a core developer on a team of three and a team of eight. Three systems: a learning platform (React, Node.js), a Ruby on Rails scheduling platform, and Microsoft Dynamics CRM.
               </p>
-              <div>
-                <h5 class="text-lg font-semibold text-white mb-3">Accomplishments:</h5>
+              <div class="mb-8 last:mb-0">
+                <h5 class="text-lg font-semibold text-white mb-3">Learning platform: Video Lesson 2 (live video classroom)</h5>
                 <ul class="space-y-3 text-gray-300">
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Upgraded Ruby version from 2.7.6 to 3.3.0 (the latest stable version as of that time) on a high performance application that has 40,000 active users.</span>
+                    <span>Core developer of Video Lesson 2, the platform's live video classroom. Within three months of rollout it carried nearly all live lessons: about 4,800 lessons and 1,300 participants in its busiest month.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Implemented shared auth between a Rails and Node.js app through AWS Cognito and Lambda functions. Rails app used Devise and cross compatible with AWS Cognito.</span>
+                    <span>Built it with React and TypeScript on the Daily.co WebRTC API to replace an older TokBox-based video tool from around 2019: video, a pre-join device check, screen sharing, chat and a shared lesson canvas on one page.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Introduced and integrated Cursor BugBot to the repository and team members that saved developer time for code review.</span>
+                    <span>Designed the join and reconnect flow as a state machine with retry limits, so a dropped connection recovers without the user doing anything and, on a poor network, video quality drops before audio does.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Created alarms from SQS anomalies to SNS email and Teams notifications to detect critical issues on production. </span>
+                    <span>Added detection and automatic repair for sessions in which a participant could not hear or see the others, cutting their share from about 5% to under 2% within four weeks.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Implemented migration from using Devise gem to AWS Cognito with SAML using Active Directory.</span>
+                    <span>Resolved device-specific microphone, camera and speaker failures across Chrome, Safari, iPhone and iPad, and fixed iPhone Safari crashes on the shared canvas by changing how the canvas is drawn.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Optimized logging and Fargate EC2 instances that saved $10,000 a year on infrastructure costs.</span>
+                    <span>Built lesson diagnostics: a "Report a problem" button that collects technical details from each participant, automatic problem detection, and an internal dashboard of affected lessons. Fewer than 1% of lessons led to a problem report.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Handled live data sync between 3 applications (CRM C#, Rails, Node.js) app that handles 2000 requests per minute using AWS SQS.</span>
+                    <span>Documented more than 150 fixes with root cause and verification, with automated tests so that regressions fail in CI.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mb-8 last:mb-0">
+                <h5 class="text-lg font-semibold text-white mb-3">Learning platform: back end and integrations</h5>
+                <ul class="space-y-3 text-gray-300">
+                  <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>Designed and built the integration layer between the learning platform (Node.js) and the Rails platform: a versioned API authenticated with AWS Cognito tokens and signed requests.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Optimized prompts, and taught other engineers how to add Figma MCP server to Cursor to boost productivity especially in frontend.</span>
+                    <span>Implemented, with one other engineer, the encryption of personal data before it reaches the database (MongoDB field-level encryption), and wrote index and data migrations that run in order at deployment.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Moved heavy and time consuming API requests to background jobs with specified priorities. Implemented Auto Scaling groups.</span>
+                    <span>Introduced AI coding and code-review tools (Cursor, Bugbot, Claude Code) to the team, which reduced the time spent on code review.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mb-8 last:mb-0">
+                <h5 class="text-lg font-semibold text-white mb-3">Rails platform, CRM sync and infrastructure</h5>
+                <ul class="space-y-3 text-gray-300">
+                  <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>Upgraded a Rails application with 40,000 active users from Ruby 2.7.6 to 3.3.0, the latest stable release at the time.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Automated tasks manually done by the technical support team such as validating and syncing data with Microsoft Dynamics CRM.</span>
+                    <span>Implemented shared authentication between the Rails and Node.js applications with AWS Cognito and Lambda functions, then migrated sign-in from Devise to Cognito with SAML single sign-on through Active Directory.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Built API endpoints with JSON API Serializer for our frontend framework to consume.</span>
+                    <span>Took over and extended live data synchronization between Dynamics CRM (C#), Rails and Node.js over AWS SQS at about 2,000 requests per minute, with alarms that notify the team of anomalies.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>Optimized logging and AWS Fargate and EC2 capacity, saving about $10,000 a year, and moved slow API requests to prioritized background jobs with Auto Scaling groups.</span>
                   </li>
                 </ul>
               </div>
             </div>
 
             <!-- Cebu Pacific -->
-            <div class="mb-10 pb-8 border-b border-gray-600 last:border-b-0">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+            <div class="mb-10 pb-8 border-b border-gray-600 last:border-b-0 last:mb-0 last:pb-0">
+              <div class="job-head flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
                 <div>
                   <h4 class="text-xl lg:text-2xl font-bold text-white">Technology and Innovation Engineer</h4>
-                  <p class="text-primary text-lg font-semibold">Cebu Pacific Air Inc</p>
+                  <p class="text-primary text-lg font-semibold">Cebu Pacific Air Inc.</p>
                 </div>
                 <span class="text-gray-400 text-sm sm:text-base mt-2 sm:mt-0">September 2022 - January 2023</span>
               </div>
-              <p class="text-gray-300 mb-6 leading-relaxed">
-                Drove the organisation to remarkable achievements, realising an exceptional growth rate of 180% over two years. Proactively identified solutions to enhance the sales team's capabilities.
-              </p>
-              <div>
-                <h5 class="text-lg font-semibold text-white mb-3">Accomplishments:</h5>
+              <div class="mb-8 last:mb-0">
                 <ul class="space-y-3 text-gray-300">
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Optimized Application Performance: Within my first three months, I tackled performance issues by leveraging algorithms, offloading tasks to background workers, and optimizing the application's scalability for production environments.</span>
+                    <span>Connected the booking page's APIs to the translation provider using Python, Power Apps and PowerShell, on an on-premises server that handles an average of 15 million requests per day.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Enhanced Application Security: Championed the integration of a continuous integration (CI) pipeline with a static code analysis tool to proactively identify and mitigate potential security vulnerabilities.</span>
+                    <span>Fixed application performance problems by replacing slow algorithms and moving work to background workers.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Introduced and integrated Cursor BugBot to the repository and team members that saved developer time for code review.</span>
+                    <span>Championed a continuous integration (CI) pipeline with static code analysis to find security vulnerabilities early.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Upgraded Ruby version from 2.7.6 to 3.3.0 (the latest stable version as of that time) on a high performance application that has 40,000 active users.</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Increased User Engagement & Revenue: Implemented new features that leveraged constraints and rewards systems to attract more users, resulting in significant revenue growth for the client.</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Modernized Codebase: Led the refactoring of the entire application codebase, transitioning from legacy code and endpoints to a modern v3 framework utilizing the CQRS design pattern.</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>One of the developers who worked on Cebu Pacific's booking page connecting APIs for translation with our translation provider. Used Python, Power Apps, PowerShell scripts and on-premise server which has on average 15 million requests per day.</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Worked on the back-end of our own initiative called App builder which is a library that my team created for developers to speed up the process of developing new apps and micro services.</span>
+                    <span>Contributed to the refactoring of the application from legacy code and endpoints to a v3 framework based on the CQRS design pattern.</span>
                   </li>
                 </ul>
               </div>
             </div>
 
             <!-- Village88 -->
-            <div class="mb-10 pb-8 border-b border-gray-600 last:border-b-0">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+            <div class="mb-10 pb-8 border-b border-gray-600 last:border-b-0 last:mb-0 last:pb-0">
+              <div class="job-head flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
                 <div>
                   <h4 class="text-xl lg:text-2xl font-bold text-white">Software Engineer</h4>
                   <p class="text-primary text-lg font-semibold">Village88</p>
                 </div>
                 <span class="text-gray-400 text-sm sm:text-base mt-2 sm:mt-0">March 2021 - September 2022</span>
               </div>
-              <div>
-                <h5 class="text-lg font-semibold text-white mb-3">Accomplishments:</h5>
+              <div class="mb-8 last:mb-0">
                 <ul class="space-y-3 text-gray-300">
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Worked on Data Compass Project (one of the engineers to create the back-end for version 2) that handles thousands of user data which is saved on a MySQL database. Features include email sending for company admin/evaluator and potential candidates. This project also includes a sandbox for candidates to write codes in their preferred language to take the assessment (Ruby, JavaScript, PHP, C, C++).</span>
+                    <span>Built, with other engineers, the back end of Data Compass 2, a platform where candidates take coding tests in Ruby, JavaScript, PHP, C or C++ inside a sandbox. It stores the data of thousands of users in MySQL.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Worked on Coding Dojo Talent book that caters Coding Dojo Graduates in which has thousands of graduates every year. This project aims to help Coding Dojo graduates find their dream job after graduating from the Coding Dojo bootcamp.</span>
+                    <span>Wrote production scripts that adjusted thousands of records for the Data Compass 2 release while preserving data integrity and consistency.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Created scripts in production for adjusting thousands of records for the deployment of Data Compass 2.0 which ensured the integrity and consistency of data.</span>
+                    <span>Maintained legacy code, including a full migration from Active Record to raw SQL queries.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Participated on a full application lifecycle from data gathering, data modeling, planning, architecting, deployment, quality assurance, and feature improvements for multiple projects.</span>
+                    <span>Introduced WSL and Docker to my team, which removed the problems caused by differing Ruby versions, operating systems and dependencies.</span>
                   </li>
                   <li class="flex items-start gap-3">
                     <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Worked on improving Dev Experience by introducing WSL Ubuntu 22.04 and Docker for my team which eliminated developer challenges in using different versions of ruby, operating systems and other dependencies.</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Successfully maintained, and updated legacy code and with full migration of Ruby Active Record to Native SQL Queries which are up to date following latest industry standards.</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-check text-primary mt-1"></i>
-                    <span>Reviewed Figma designs with in depth knowledge for user experience (UX). Discussed with the UI/UX team for possible feature improvements.</span>
-                  </li>
-                </ul>
-              </div>
-              <div class="mt-6 pt-6 border-t border-gray-700">
-                <h5 class="text-lg font-semibold text-white mb-3">Full Stack Trainee</h5>
-                <ul class="space-y-2 text-gray-300">
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-graduation-cap text-primary mt-1"></i>
-                    <span>Was personally trained by Coding Dojo Founder Michael Choi</span>
-                  </li>
-                  <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-graduation-cap text-primary mt-1"></i>
-                    <span>Trained on Multiple Tech Stacks like PHP, CodeIgniter, NodeJS, Express MVC, React, Redux, Native SQL optimizations</span>
+                    <span>Started as a full-stack trainee, trained personally by Coding Dojo founder Michael Choi in PHP, CodeIgniter, Node.js, Express, React, Redux and SQL optimization.</span>
                   </li>
                 </ul>
               </div>
             </div>
+          </div>
+
+          <!-- Projects -->
+          <div class="mb-12">
+            <h3 class="text-2xl font-bold text-white mb-8">Projects</h3>
+
+            <div class="mb-10 pb-8 border-b border-gray-600 last:border-b-0 last:mb-0 last:pb-0">
+              <div class="job-head flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+                <div>
+                  <h4 class="text-xl lg:text-2xl font-bold text-white">Vectorbase</h4>
+                  <p class="text-primary text-lg font-semibold">Independent product, in pre-launch</p>
+                </div>
+                <span class="text-gray-400 text-sm sm:text-base mt-2 sm:mt-0">2026 - Present</span>
+              </div>
+              <p class="text-gray-300 mb-6 leading-relaxed">
+                A document question-answering product that I am building on my own: people upload documents, ask questions, and get answers that cite the source passage.
+              </p>
+              <div class="mb-8 last:mb-0">
+                <ul class="space-y-3 text-gray-300">
+                  <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>Built a retrieval-augmented generation (RAG) pipeline on PostgreSQL with pgvector: ingestion, chunking, embeddings, combined vector and keyword search, reranking and citation verification, with answers generated by Anthropic Claude.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>Structured the Ruby on Rails back end as CQRS-style domains with typed commands, queries and events on Rails Event Store.</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-check text-primary mt-1"></i>
+                    <span>Implemented passwordless sign-in, multi-tenant workspaces with role-based access, usage-based credit billing and a versioned public API, deployed with Docker and Kamal behind a CI pipeline of tests, linting and security scans.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div>
+            <h3 class="text-2xl font-bold text-white mb-4">Education</h3>
+            <p class="text-white text-lg font-semibold">Bachelor of Science in Information Technology</p>
+            <p class="text-gray-300">Saint Louis College, San Fernando, La Union, Philippines</p>
           </div>
         </div>
       </div>
@@ -396,189 +369,126 @@
         <p class="text-gray-300 text-lg max-w-2xl mx-auto">Tools and technologies I work with</p>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-5 gap-8 lg:gap-12">
-        <!-- Rails -->
-        <div class="flex flex-col items-center group cursor-pointer">
+      <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-8 lg:gap-12">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/rubyonrails.svg" alt="Ruby on Rails" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/typescript.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
-          <span class="text-white font-medium text-sm lg:text-base">Ruby on Rails</span>
+          <span class="text-white font-medium text-sm lg:text-base">TypeScript</span>
         </div>
-
-        <!-- React -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <i class="fa-brands fa-react text-4xl lg:text-5xl text-primary group-hover:text-white transition-colors duration-300"></i>
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/javascript.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+          </div>
+          <span class="text-white font-medium text-sm lg:text-base">JavaScript</span>
+        </div>
+        <div class="flex flex-col items-center group">
+          <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/react.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
           <span class="text-white font-medium text-sm lg:text-base">React</span>
         </div>
-
-        <!-- AWS -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <i class="fa-brands fa-aws text-4xl lg:text-5xl text-primary group-hover:text-white transition-colors duration-300"></i>
-          </div>
-          <span class="text-white font-medium text-sm lg:text-base">AWS</span>
-        </div>
-
-        <!-- Terraform -->
-        <div class="flex flex-col items-center group cursor-pointer">
-          <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/terraform.svg" alt="Terraform" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
-          </div>
-          <span class="text-white font-medium text-sm lg:text-base">Terraform</span>
-        </div>
-
-        <!-- Node.js -->
-        <div class="flex flex-col items-center group cursor-pointer">
-          <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/nodedotjs.svg" alt="Node.js" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/nodedotjs.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
           <span class="text-white font-medium text-sm lg:text-base">Node.js</span>
         </div>
-
-        <!-- PostgreSQL -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/postgresql.svg" alt="PostgreSQL" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/express.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
-          <span class="text-white font-medium text-sm lg:text-base">PostgreSQL</span>
+          <span class="text-white font-medium text-sm lg:text-base">Express</span>
         </div>
-
-        <!-- MySQL -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/mysql.svg" alt="MySQL" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/rubyonrails.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
-          <span class="text-white font-medium text-sm lg:text-base">MySQL</span>
+          <span class="text-white font-medium text-sm lg:text-base">Ruby on Rails</span>
         </div>
-
-        <!-- MongoDB -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/mongodb.svg" alt="MongoDB" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/hotwire.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
-          <span class="text-white font-medium text-sm lg:text-base">MongoDB</span>
+          <span class="text-white font-medium text-sm lg:text-base">Hotwire</span>
         </div>
-
-        <!-- Redis -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/redis.svg" alt="Redis" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/webrtc.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
-          <span class="text-white font-medium text-sm lg:text-base">Redis</span>
+          <span class="text-white font-medium text-sm lg:text-base">WebRTC</span>
         </div>
-
-        <!-- Sidekiq -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="images/icons/sidekiq-icon-svgrepo-com.svg" alt="Sidekiq" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/mui.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
-          <span class="text-white font-medium text-sm lg:text-base">Sidekiq</span>
+          <span class="text-white font-medium text-sm lg:text-base">Material UI</span>
         </div>
-
-        <!-- Python -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <i class="fa-brands fa-python text-4xl lg:text-5xl text-primary group-hover:text-white transition-colors duration-300"></i>
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/python.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
           <span class="text-white font-medium text-sm lg:text-base">Python</span>
         </div>
-
-        <!-- OpenAI -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/openai.svg" alt="OpenAI" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/mongodb.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
-          <span class="text-white font-medium text-sm lg:text-base">OpenAI</span>
+          <span class="text-white font-medium text-sm lg:text-base">MongoDB</span>
         </div>
-
-        <!-- LangChain -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="images/icons/langchain-icon.svg" alt="LangChain" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/postgresql.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
-          <span class="text-white font-medium text-sm lg:text-base">LangChain</span>
+          <span class="text-white font-medium text-sm lg:text-base">PostgreSQL</span>
         </div>
-
-        <!-- C# -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/csharp.svg" alt="C#" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/redis.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
-          <span class="text-white font-medium text-sm lg:text-base">C#</span>
+          <span class="text-white font-medium text-sm lg:text-base">Redis</span>
         </div>
-
-        <!-- Socket.io -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/socketdotio.svg" alt="Socket.io" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/amazonaws.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
-          <span class="text-white font-medium text-sm lg:text-base">Socket.io</span>
+          <span class="text-white font-medium text-sm lg:text-base">AWS</span>
         </div>
-
-        <!-- Docker -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <i class="fa-brands fa-docker text-4xl lg:text-5xl text-primary group-hover:text-white transition-colors duration-300"></i>
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/terraform.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+          </div>
+          <span class="text-white font-medium text-sm lg:text-base">Terraform</span>
+        </div>
+        <div class="flex flex-col items-center group">
+          <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/docker.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
           <span class="text-white font-medium text-sm lg:text-base">Docker</span>
         </div>
-
-        <!-- GitHub Actions -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <i class="fa-brands fa-github text-4xl lg:text-5xl text-primary group-hover:text-white transition-colors duration-300"></i>
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/githubactions.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
           <span class="text-white font-medium text-sm lg:text-base">GitHub Actions</span>
         </div>
-
-        <!-- Cursor -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="images/icons/cursor.svg" alt="Cursor" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/sentry.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
-          <span class="text-white font-medium text-sm lg:text-base">Cursor</span>
+          <span class="text-white font-medium text-sm lg:text-base">Sentry</span>
         </div>
-
-        <!-- Bugbot -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="images/icons/cursor.svg" alt="Bugbot" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/csharp.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
-          <span class="text-white font-medium text-sm lg:text-base">Bugbot</span>
+          <span class="text-white font-medium text-sm lg:text-base">C#</span>
         </div>
-
-        <!-- Microsoft Teams -->
-        <div class="flex flex-col items-center group cursor-pointer">
+        <div class="flex flex-col items-center group">
           <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <i class="fa-solid fa-users text-4xl lg:text-5xl text-primary group-hover:text-white transition-colors duration-300"></i>
+            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/openai.svg" alt="" loading="lazy" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
           </div>
-          <span class="text-white font-medium text-sm lg:text-base">Teams</span>
-        </div>
-
-        <!-- Slack -->
-        <div class="flex flex-col items-center group cursor-pointer">
-          <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <i class="fa-brands fa-slack text-4xl lg:text-5xl text-primary group-hover:text-white transition-colors duration-300"></i>
-          </div>
-          <span class="text-white font-medium text-sm lg:text-base">Slack</span>
-        </div>
-
-        <!-- Notion -->
-        <div class="flex flex-col items-center group cursor-pointer">
-          <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/notion.svg" alt="Notion" class="w-12 h-12 lg:w-14 lg:h-14 tech-icon" />
-          </div>
-          <span class="text-white font-medium text-sm lg:text-base">Notion</span>
-        </div>
-
-        <!-- Jira -->
-        <div class="flex flex-col items-center group cursor-pointer">
-          <div class="w-20 h-20 lg:w-24 lg:h-24 bg-dark rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary transition-all duration-300 group-hover:scale-110 shadow-lg">
-            <i class="fa-brands fa-jira text-4xl lg:text-5xl text-primary group-hover:text-white transition-colors duration-300"></i>
-          </div>
-          <span class="text-white font-medium text-sm lg:text-base">Jira</span>
+          <span class="text-white font-medium text-sm lg:text-base">OpenAI</span>
         </div>
       </div>
     </div>
@@ -589,18 +499,11 @@
     <div class="max-w-7xl mx-auto px-8 lg:px-16">
       <div class="text-center mb-16">
         <h2 class="text-5xl lg:text-7xl font-bold text-white mb-4">My Projects</h2>
+        <p class="text-gray-300 text-lg max-w-2xl mx-auto">What I am building outside of client work</p>
       </div>
 
-      <div class="relative max-w-sm sm:max-w-2xl md:max-w-3xl lg:max-w-5xl mx-auto">
-        <div class="carousel-container overflow-hidden rounded-2xl w-full">
-          <div class="carousel-track flex transition-transform duration-500 ease-in-out" id="carouselTrack">
-            <!-- Projects will be dynamically inserted here -->
-          </div>
-        </div>
-      </div>
-
-      <div class="flex justify-center gap-3 mt-8" id="carouselIndicators">
-        <!-- Indicators will be dynamically inserted here -->
+      <div id="projectsList" class="max-w-5xl mx-auto space-y-24">
+        <!-- Projects are rendered here by script.js -->
       </div>
     </div>
   </section>
@@ -658,8 +561,8 @@
               <i class="fa-brands fa-youtube text-primary group-hover:text-white text-xl"></i>
             </div>
             <div class="flex-1">
-              <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-primary transition-colors duration-300">YouTube Tutorial</h3>
-              <p class="text-gray-400 text-sm">MongoDB exploit</p>
+              <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-primary transition-colors duration-300">MongoDB Security: How an Exploit Works</h3>
+              <p class="text-gray-400 text-sm">Video walkthrough of a MongoDB vulnerability and how to defend against it</p>
             </div>
             <i class="fa-solid fa-external-link text-gray-500 group-hover:text-primary transition-colors duration-300"></i>
           </div>
@@ -736,57 +639,71 @@
     </div>
   </section>
 
-  <!-- Project Modal -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm">
-    <div class="relative w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto bg-dark rounded-2xl shadow-2xl">
-      <!-- Close Button -->
-      <button
-        id="closeModal"
-        class="absolute top-4 right-4 z-10 w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-all duration-300 shadow-lg"
-        aria-label="Close modal"
-      >
-        <i class="fa-solid fa-times text-xl"></i>
-      </button>
-
-      <!-- Modal Content -->
-      <div id="modalContent" class="p-6 lg:p-8">
-        <!-- Content will be dynamically inserted here -->
-      </div>
-    </div>
+  <!-- Screenshot lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/90 p-4 lg:p-10" role="dialog" aria-modal="true" aria-label="Screenshot">
+    <button type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 text-white hover:bg-primary transition-colors duration-300" aria-label="Close">
+      <i class="fa-solid fa-times text-xl"></i>
+    </button>
+    <button type="button" data-lightbox-step="-1" class="absolute left-3 lg:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 text-white hover:bg-primary transition-colors duration-300" aria-label="Previous screenshot">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button type="button" data-lightbox-step="1" class="absolute right-3 lg:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 text-white hover:bg-primary transition-colors duration-300" aria-label="Next screenshot">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    <img id="lightboxImage" src="" alt="" class="max-w-full max-h-[82vh] object-contain rounded-lg shadow-2xl" />
+    <p id="lightboxCaption" class="text-gray-300 text-sm mt-4 text-center"></p>
   </div>
 
+  <!-- Contact Section -->
+  <section class="py-24 lg:py-32 bg-gray" id="contact">
+    <div class="max-w-3xl mx-auto px-8 lg:px-16 text-center">
+      <h2 class="text-5xl lg:text-7xl font-bold text-white mb-6">Get in Touch</h2>
+      <p class="text-gray-300 text-lg leading-relaxed mb-4">
+        I am open to remote full-stack roles with international teams. I am based in Manila (UTC+8) and currently work with teams in the United States, the United Kingdom and Europe.
+      </p>
+      <p class="text-lg mb-10">
+        <a href="mailto:adnlumbad21@gmail.com" class="text-white font-semibold hover:text-primary transition-colors duration-300">adnlumbad21@gmail.com</a>
+      </p>
+      <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-4">
+        <a href="mailto:adnlumbad21@gmail.com" class="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-primary/90 transition-all duration-300 shadow-lg shadow-primary/50 text-center">
+          <i class="fa-solid fa-envelope mr-2"></i>Email Me
+        </a>
+        <a href="https://www.linkedin.com/in/adriannicolai" target="_blank" rel="noopener" class="bg-transparent text-white border-2 border-primary px-8 py-4 rounded-full font-semibold hover:bg-primary transition-all duration-300 text-center">
+          <i class="fa-brands fa-linkedin mr-2"></i>LinkedIn
+        </a>
+        <a href="Adrian-Nicolai-Lumbad-Resume.pdf" download class="bg-transparent text-white border-2 border-primary px-8 py-4 rounded-full font-semibold hover:bg-primary transition-all duration-300 text-center">
+          <i class="fa-solid fa-download mr-2"></i>Download Resume
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
-  <footer class="bg-dark py-16 flex flex-col items-center justify-center">
+  <footer class="bg-dark py-12 flex flex-col items-center justify-center gap-6">
     <div class="flex gap-4">
       <a
-        href="https://www.linkedin.com/in/adriannicolai/"
-        target="_blank"
+        href="https://www.linkedin.com/in/adriannicolai/" target="_blank" rel="noopener"
+        aria-label="LinkedIn"
         class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white hover:scale-125 transition-transform duration-300 shadow-lg shadow-primary/50"
       >
         <i class="fa-brands fa-linkedin text-xl"></i>
       </a>
       <a
-        href="https://github.com/adriannicolai"
-        target="_blank"
+        href="https://github.com/adrian-kinda-bot" target="_blank" rel="noopener"
+        aria-label="GitHub"
         class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white hover:scale-125 transition-transform duration-300 shadow-lg shadow-primary/50"
       >
         <i class="fa-brands fa-github text-xl"></i>
       </a>
       <a
-        href="https://www.facebook.com/nicolai.lumbad"
-        target="_blank"
+        href="mailto:adnlumbad21@gmail.com"
+        aria-label="Email"
         class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white hover:scale-125 transition-transform duration-300 shadow-lg shadow-primary/50"
       >
-        <i class="fa-brands fa-facebook text-xl"></i>
-      </a>
-      <a
-        href="https://x.com/Nicolai_Lumbad"
-        target="_blank"
-        class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white hover:scale-125 transition-transform duration-300 shadow-lg shadow-primary/50"
-      >
-        <i class="fa-brands fa-twitter text-xl"></i>
+        <i class="fa-solid fa-envelope text-xl"></i>
       </a>
     </div>
+    <p class="text-gray-400 text-sm">Adrian Nicolai Lumbad &middot; Manila, Philippines</p>
   </footer>
 
   <script src="script.js"></script>
