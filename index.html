@@ -725,18 +725,11 @@
     <div class="max-w-7xl mx-auto px-8 lg:px-16">
       <div class="text-center mb-16">
         <h2 class="text-5xl lg:text-7xl font-bold text-white mb-4">My Projects</h2>
+        <p class="text-gray-300 text-lg max-w-2xl mx-auto">What I am building outside of client work</p>
       </div>
 
-      <div class="relative max-w-sm sm:max-w-2xl md:max-w-3xl lg:max-w-5xl mx-auto">
-        <div class="carousel-container overflow-hidden rounded-2xl w-full">
-          <div class="carousel-track flex transition-transform duration-500 ease-in-out" id="carouselTrack">
-            <!-- Projects will be dynamically inserted here -->
-          </div>
-        </div>
-      </div>
-
-      <div class="flex justify-center gap-3 mt-8" id="carouselIndicators">
-        <!-- Indicators will be dynamically inserted here -->
+      <div id="projectsList" class="max-w-5xl mx-auto space-y-24">
+        <!-- Projects are rendered here by script.js -->
       </div>
     </div>
   </section>
@@ -872,23 +865,19 @@
     </div>
   </section>
 
-  <!-- Project Modal -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm">
-    <div class="relative w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto bg-dark rounded-2xl shadow-2xl">
-      <!-- Close Button -->
-      <button
-        id="closeModal"
-        class="absolute top-4 right-4 z-10 w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-primary/90 transition-all duration-300 shadow-lg"
-        aria-label="Close modal"
-      >
-        <i class="fa-solid fa-times text-xl"></i>
-      </button>
-
-      <!-- Modal Content -->
-      <div id="modalContent" class="p-6 lg:p-8">
-        <!-- Content will be dynamically inserted here -->
-      </div>
-    </div>
+  <!-- Screenshot lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/90 p-4 lg:p-10" role="dialog" aria-modal="true" aria-label="Screenshot">
+    <button type="button" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 text-white hover:bg-primary transition-colors duration-300" aria-label="Close">
+      <i class="fa-solid fa-times text-xl"></i>
+    </button>
+    <button type="button" data-lightbox-step="-1" class="absolute left-3 lg:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 text-white hover:bg-primary transition-colors duration-300" aria-label="Previous screenshot">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button type="button" data-lightbox-step="1" class="absolute right-3 lg:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 text-white hover:bg-primary transition-colors duration-300" aria-label="Next screenshot">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    <img id="lightboxImage" src="" alt="" class="max-w-full max-h-[82vh] object-contain rounded-lg shadow-2xl" />
+    <p id="lightboxCaption" class="text-gray-300 text-sm mt-4 text-center"></p>
   </div>
 
   <!-- Footer -->

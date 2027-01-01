@@ -1,63 +1,5 @@
-/* Minimal custom CSS for carousel functionality */
 /* Most styles are handled by Tailwind CSS */
 
-.carousel-container {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-}
-
-.carousel-track {
-  will-change: transform;
-}
-
-.project-card {
-  opacity: 0.7;
-  transform: scale(0.95);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.project-card.active {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.project-card.active .project-overlay {
-  opacity: 1 !important;
-}
-
-.project-card.active img {
-  transform: scale(1.05) !important;
-}
-
-/* Smooth transitions for carousel buttons */
-.carousel-btn {
-  transition: all 0.3s ease;
-}
-
-.carousel-btn:hover {
-  transform: translateY(-50%) scale(1.1);
-}
-
-/* Mobile responsive adjustments */
-@media (max-width: 768px) {
-  .carousel-btn {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  .carousel-btn.prev {
-    left: 0.5rem;
-    transform: translateY(-50%);
-  }
-
-  .carousel-btn.next {
-    right: 0.5rem;
-    transform: translateY(-50%);
-  }
-}
-
-/* Smooth scroll behavior */
 html {
   scroll-behavior: smooth;
 }
@@ -72,54 +14,130 @@ html {
   filter: brightness(0) saturate(100%) invert(100%);
 }
 
-/* Modal carousel styling */
-.modal-carousel-container {
-  min-height: 400px;
+/* Project showcase: one stage for the video and screenshots, thumbnails below */
+.project-stage {
+  aspect-ratio: 16 / 10;
+  background: #0b0b0b;
+  border: 1px solid #2e2e2e;
+  border-radius: 1rem;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.modal-carousel-track {
+.project-media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  animation: projectFade 0.25s ease-out;
+}
+
+.project-zoom {
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+@keyframes projectFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.project-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  background: rgba(16, 16, 16, 0.75);
+  color: #fff;
+  border: 1px solid #3a3a3a;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.project-stage-wrap:hover .project-arrow,
+.project-arrow:focus-visible {
+  opacity: 1;
+}
+
+.project-arrow:hover {
+  background: #f9004d;
+  border-color: #f9004d;
+}
+
+@media (hover: none) {
+  .project-arrow {
+    opacity: 1;
+  }
+}
+
+.project-thumbs {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding: 0.25rem 0.1rem 0.6rem;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a transparent;
+}
+
+.project-thumbs::-webkit-scrollbar {
+  height: 6px;
+}
+
+.project-thumbs::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.project-thumbs::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+}
+
+.project-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 6.5rem;
+  height: 4rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: #0b0b0b;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.project-thumb:hover,
+.project-thumb:focus-visible {
+  opacity: 1;
+}
+
+.project-thumb.active {
+  opacity: 1;
+  border-color: #f9004d;
+}
+
+.project-thumb-play {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
-}
-
-.modal-carousel-track img {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 70vh;
-  object-fit: contain;
-}
-
-/* Modal animations */
-#projectModal {
-  animation: fadeIn 0.3s ease-out;
-}
-
-#projectModal .relative {
-  animation: slideUp 0.3s ease-out;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideUp {
-  from {
-    transform: translateY(20px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+  justify-content: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
 }
 
 /* Custom scrollbar for webkit browsers */
